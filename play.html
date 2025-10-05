@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bit-Life — Play</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body.play { background:#000; margin:0; }
+    #canvas-root { position:relative; width:100vw; height:100vh; overflow:hidden; }
+
+    /* 顶部两行按钮：第一行 Export+Menu，第二行 Scenarios */
+    #top-bar   { position:fixed; left:16px; top:16px;  display:flex; gap:10px; z-index:10; }
+    #preset-bar{ position:fixed; left:16px; top:60px;  display:flex; gap:10px; z-index:10; flex-wrap:wrap; }
+  </style>
+</head>
+<body class="play">
+  <div id="canvas-root"></div>
+
+  <!-- 按钮容器（p5 创建的按钮会挂到这里） -->
+  <div id="top-bar"></div>
+  <div id="preset-bar"></div>
+
+  <!-- p5 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+
+  <!-- 你的类脚本 -->
+  <script src="BitcoinStrings.js"></script>
+  <script src="CapitalPowerTechCompanies.js"></script>
+  <script src="Freshman.js"></script>
+  <script src="FortuneHunter.js"></script>
+  <script src="FreshmanPopulation.js"></script>
+  <script src="IdealistTrailBlazer.js"></script>
+
+  <!-- 传角色 -->
+  <script>
+    const params = new URLSearchParams(location.search);
+    window.START_ROLE = params.get('role') || 'Freshman';
+  </script>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
